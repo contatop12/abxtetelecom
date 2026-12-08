@@ -262,6 +262,11 @@ main:focus { outline: none; }
     linear-gradient(180deg, var(--navy-950), var(--navy-900) 70%);
   overflow: hidden;
   isolation: isolate;
+  /* ocupa a primeira tela inteira (abaixo do cabeçalho); o ticker fica na base.
+     min-height e não height: em telas muito baixas a seção cresce em vez de cortar. */
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-h));
 }
 .hero::before {
   /* grade técnica sutil */
@@ -274,28 +279,42 @@ main:focus { outline: none; }
   mask-image: radial-gradient(80% 70% at 60% 40%, #000 30%, transparent 80%);
   opacity: 0.45;
 }
+/* Tamanhos e espaços da hero escalam também pela ALTURA da tela (svh), para o
+   conteúdo inteiro (título, CTAs e prova social) caber na primeira dobra. */
 .hero__grid {
+  flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   align-items: center;
   gap: clamp(1.5rem, 4vw, 4rem);
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3.5rem);
-  min-height: min(calc(100svh - var(--header-h) - 120px), 780px);
+  padding-block: clamp(1.25rem, 4.5svh, 4.5rem) clamp(1rem, 3svh, 3rem);
 }
-.hero__since { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; color: rgb(255 255 255 / 0.72); margin-bottom: 1.4rem; }
+.hero__since { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; color: rgb(255 255 255 / 0.72); margin-bottom: clamp(0.8rem, 2.2svh, 1.4rem); }
 .hero__title {
   font-family: var(--font-display);
-  font-size: var(--step-5);
+  font-size: clamp(2.75rem, min(1.8rem + 5.4vw, 9.2svh), 6.8rem);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.005em;
-  max-width: 11ch;
+  max-width: 12ch;
 }
-.hero__lead { margin-top: 1.5rem; font-size: var(--step-1); line-height: 1.55; color: rgb(255 255 255 / 0.78); max-width: 40ch; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.1rem; }
-.hero__trust { margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line-dark); font-size: 0.92rem; color: rgb(255 255 255 / 0.62); max-width: 46ch; }
+.hero__lead { margin-top: clamp(0.9rem, 2.4svh, 1.5rem); font-size: clamp(1rem, 2.4svh, var(--step-1)); line-height: 1.55; color: rgb(255 255 255 / 0.78); max-width: 48ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: clamp(1.1rem, 3.2svh, 2.1rem); }
+.hero__trust { margin-top: clamp(1.1rem, 3.2svh, 2.2rem); padding-top: clamp(0.7rem, 1.6svh, 1.2rem); border-top: 1px solid var(--line-dark); font-size: 0.92rem; color: rgb(255 255 255 / 0.62); max-width: 58ch; }
 .hero__map { position: relative; }
+.hero .ticker span { font-size: clamp(1.75rem, min(5vw, 5.5svh), 4.6rem); }
 
+@media (min-width: 900px) {
+  /* mapa limitado à altura livre (tela − cabeçalho − ticker − respiros) */
+  .hero__map .netmap__svg { max-height: calc(84svh - var(--header-h) - 1.5rem); }
+}
+@media (min-width: 900px) and (max-height: 720px) {
+  /* notebooks baixos (1366×768, 1280×720): aperta o restante para a hero caber */
+  .hero__title { font-size: clamp(2.75rem, min(1.8rem + 5.4vw, 8.6svh), 6.8rem); }
+  .hero__actions { margin-top: 1rem; }
+  .hero__actions .btn--lg { padding: 0.8em 1.35em; }
+  .hero__trust { margin-top: 0.9rem; padding-top: 0.6rem; font-size: 0.86rem; }
+}
 @media (max-width: 899px) {
   .hero__grid { grid-template-columns: 1fr; min-height: 0; }
   .hero__map { order: -1; max-width: 520px; width: 100%; margin-inline: auto; margin-bottom: -1rem; }
