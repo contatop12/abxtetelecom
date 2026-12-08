@@ -1,0 +1,50 @@
+<!---
+title: Contato e Cotação | ABX Telecom – (11) 5591-7711
+description: Solicite uma cotação de telecom e TI à ABX Telecom pelo formulário, WhatsApp, telefone (11) 5591-7711 ou e-mail. Matriz em São Paulo e escritório em Curitiba.
+ogSrc: site/terminais-sip-softphones-teams.jpg
+pageType: ContactPage
+breadcrumbs: [{"name":"Contato","path":"/contato/"}]
+--->
+<section class="page-hero page-hero--compact">
+  <div class="wrap">
+    <x-breadcrumbs dark></x-breadcrumbs>
+    <h1 class="page-hero__title">Fale com nossos especialistas</h1>
+    <p class="page-hero__lead">Quer saber como as nossas soluções podem ajudar a sua empresa? Preencha o formulário e receba o contato de um especialista.</p>
+  </div>
+</section>
+
+<section class="section contact-section" id="cotacao" aria-labelledby="cotacao-t">
+  <div class="wrap contact">
+    <div class="contact__form" data-reveal>
+      <h2 class="section-title section-title--sm" id="cotacao-t">Solicitar cotação</h2>
+      <x-contact-form></x-contact-form>
+    </div>
+    <aside class="contact__aside" aria-label="Outros canais">
+      <ul class="channels">
+        <li><a class="channel" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener" data-track="whatsapp"><x-icon name="whatsapp"></x-icon><span><strong>WhatsApp</strong>Fale direto com um especialista</span></a></li>
+        <li><a class="channel" href="tel:{{ site.phoneE164 }}" data-track="telefone"><x-icon name="phone"></x-icon><span><strong>{{ site.phone }}</strong>Comercial e suporte</span></a></li>
+        <li><a class="channel" href="mailto:{{ site.email }}" data-track="email"><x-icon name="mail"></x-icon><span><strong>{{ site.email }}</strong>Propostas e dúvidas</span></a></li>
+      </ul>
+      <div class="contact__noc">
+        <span class="live"><span class="live__dot" aria-hidden="true"></span>NOC 24/7</span>
+        <p>Suporte técnico com atendimento 24 horas, 7 dias por semana, e monitoramento contínuo da rede.</p>
+      </div>
+      <ul class="mini-pillars">
+        <li><x-icon name="shield-check"></x-icon>Segurança cibernética avançada</li>
+        <li><x-icon name="layers"></x-icon>Ampla gama de soluções</li>
+        <li><x-icon name="cpu"></x-icon>Tecnologia de ponta</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="enderecos">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title" id="enderecos">Nossos escritórios</h2></div>
+    <x-offices></x-offices>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="perguntas-frequentes">
+  <div class="wrap wrap--narrow"><x-faq src="general"></x-faq></div>
+</section>

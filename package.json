@@ -1,0 +1,37 @@
+{
+  "name": "abxtelecom-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site estático da ABX Telecom — HTML, CSS e TypeScript, publicado no Cloudflare Workers.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx build/dev.ts",
+    "build": "tsx build/build.ts",
+    "preview": "tsx build/dev.ts --preview",
+    "typecheck": "tsc --noEmit",
+    "import:wp": "tsx tools/import-wp.ts && tsx tools/fix-links.ts",
+    "check": "tsx build/check.ts",
+    "cf:dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:check": "wrangler deploy --dry-run && npm run check"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@fontsource-variable/big-shoulders": "^5.3.1",
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@types/html-minifier-terser": "^7.0.2",
+    "@types/node": "^26.6.11",
+    "cheerio": "^1.2.0",
+    "esbuild": "^0.28.2",
+    "html-minifier-terser": "^7.2.0",
+    "lightningcss": "^1.33.0",
+    "lucide-static": "^1.88.0",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.40.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.171.1"
+  }
+}

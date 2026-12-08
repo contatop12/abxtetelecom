@@ -1,0 +1,78 @@
+<!---
+title: Sobre a ABX Telecom | Integradora de Telecom e TI desde 1999
+description: Conheça a ABX Telecom: mais de 25 anos em comunicação unificada, conectividade e segurança cibernética, com NOC 24/7 e escritórios em São Paulo e Curitiba.
+ogSrc: site/equipe-abx-reuniao-1.jpg
+pageType: AboutPage
+breadcrumbs: [{"name":"Sobre nós","path":"/sobre-nos/"}]
+--->
+<section class="page-hero page-hero--about">
+  <div class="wrap page-hero__grid">
+    <div class="page-hero__text">
+      <x-breadcrumbs dark></x-breadcrumbs>
+      <p class="page-hero__tag"><x-icon name="calendar"></x-icon>Desde {{ site.foundingYear }}</p>
+      <h1 class="page-hero__title">Sobre a ABX Telecom</h1>
+      <p class="page-hero__lead answer">A ABX Telecom é uma empresa com mais de duas décadas de experiência no setor de comunicações unificadas, conectividade e segurança cibernética, atendendo empresas e órgãos públicos em todo o Brasil.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--signal btn--lg" href="/contato/#cotacao" data-track="cta_cotacao">Solicitar cotação <x-icon name="arrow-right"></x-icon></a>
+      </div>
+    </div>
+    <div class="mosaic mosaic--three">
+      <x-img src="site/equipe-abx-reuniao-1.jpg" alt="Equipe da ABX Telecom em reunião de projeto" priority sizes="(min-width: 1000px) 34vw, 70vw" widths="420,640,860,1100" picture-class="mosaic__item mosaic__item--1"></x-img>
+      <x-img src="site/equipe-abx-reuniao-2.jpg" alt="" sizes="(min-width: 1000px) 17vw, 34vw" widths="280,420,560" picture-class="mosaic__item mosaic__item--2"></x-img>
+      <x-img src="site/equipe-abx-reuniao-3.jpg" alt="" sizes="(min-width: 1000px) 17vw, 34vw" widths="280,420,560" picture-class="mosaic__item mosaic__item--3"></x-img>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="historia">
+  <div class="wrap story">
+    <p class="story__year" aria-hidden="true">+{{ years }}</p>
+    <div class="story__text prose prose--lg" data-reveal>
+      <h2 id="historia">Há mais de {{ years }} anos ao lado das empresas brasileiras</h2>
+      <p>Desde a nossa fundação, em {{ site.foundingYear }}, nos dedicamos a fornecer soluções abrangentes para as necessidades em constante evolução das empresas em todo o Brasil.</p>
+      <p>Nosso portfólio inclui uma ampla gama de produtos e serviços de alta qualidade, como switches, SD-WAN, Wi-Fi 6, roteadores e soluções de fibra óptica, para garantir uma conectividade confiável e de alta velocidade. Também oferecemos soluções avançadas de segurança cibernética, incluindo firewalls e segurança de endpoint, para proteger dados e sistemas contra ameaças em constante evolução.</p>
+      <p>Para a demanda crescente por serviços em nuvem, fornecemos soluções de mercado para armazenamento, colaboração e gerenciamento de dados. Nossa experiência se estende ainda a CFTV e controle de acesso, com soluções de vigilância e segurança de última geração.</p>
+    </div>
+  </div>
+  <div class="wrap"><x-stats></x-stats></div>
+</section>
+
+<section class="section section--dark" aria-labelledby="noc-sobre">
+  <div class="wrap split">
+    <div class="split__text" data-reveal>
+      <h2 class="section-title" id="noc-sobre">Centro de Operações de Rede 24/7</h2>
+      <p class="section-lead">Além de consultoria e projetos personalizados, nosso NOC funciona 24 horas por dia, 7 dias por semana, com monitoramento contínuo dos ativos e prontidão para responder a qualquer incidente em tempo real.</p>
+      <a class="link-arrow link-arrow--light" href="/servicos-de-t-i/">Conheça os serviços de TI <x-icon name="arrow-right"></x-icon></a>
+    </div>
+    <x-img src="site/centro-de-operacoes-equipe.jpg" alt="Equipe acompanhando painéis de monitoramento no centro de operações" sizes="(min-width: 1000px) 560px, 90vw" widths="560,840,1120" class="split__img"></x-img>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="missao">
+  <div class="wrap wrap--narrow mission" data-reveal>
+    <h2 class="sr-only" id="missao">Nosso compromisso</h2>
+    <blockquote class="mission__quote">
+      <p>Nosso dever é ajudar empresas a prosperar em um mundo cada vez mais conectado, com soluções de ponta em comunicações, conectividade e segurança.</p>
+    </blockquote>
+    <p class="mission__sub">Com experiência e compromisso com a excelência, estamos prontos para ser o seu parceiro de confiança na jornada tecnológica.</p>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="pilares">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title" id="pilares">O que nos define</h2></div>
+    <x-pillars></x-pillars>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="escritorios">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title" id="escritorios">Onde estamos</h2><p class="section-lead">Matriz em São Paulo e escritório regional no Sul, com atendimento em todo o Brasil.</p></div>
+    <x-offices></x-offices>
+  </div>
+</section>
+
+<section class="section section--tight section--paper" aria-labelledby="clientes-sobre">
+  <div class="wrap section-head"><h2 class="section-title section-title--sm" id="clientes-sobre">Clientes que confiam na ABX</h2></div>
+  <div class="wrap"><x-clients></x-clients></div>
+</section>
