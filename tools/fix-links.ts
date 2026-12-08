@@ -39,6 +39,22 @@ export const legacyPages: Record<string, string> = {
   '/servicos/customizacao-integracao-sistemas-solucoes/': '/servicos-de-t-i/',
   '/servicos/manutencao-equipamentos-telecomunicaoes-ti/': '/servicos-de-t-i/',
   '/gestao-de-ti-2/': '/categoria/gestao-de-ti/',
+  '/conectividade-3/': '/conectividade/',
+  '/seguranca-cibernetica-2/': '/inteligencia-cibernetica/',
+  // Post sem conteúdo no WordPress (não importado): os links vão para o artigo de mesmo tema
+  '/protecao-cibernetica-estrategias-para-proteger-sua-empresa-contra-ataques/':
+    '/como-garantir-protecao-contra-ataques-hacker-em-empresas-e-fortalecer-a-ciberseguranca-com-medidas-praticas/',
+  '/seguranca-da-informacao-politicas-seguranca/': '/seguranca-informacao-politicas-seguranca/',
+  '/gestao-ativos/': '/categoria/gestao-de-ativos/',
+  // Slugs antigos que o WordPress redireciona (301) para posts que existem
+  '/next-generation-firewall-ngfw-facil-para-empresas/': '/next-generation-firewall-ngfw-protecao-de-rede-avancada/',
+  '/controle-de-acesso-a-rede-empresarial-nac/': '/nac-controle-acesso-rede-corporativa/',
+  '/o-que-e-zero-trust-na-ciberseguranca/': '/zero-trust-seguranca-digital/', // o WP manda para o post de bancos; este é o introdutório
+  '/seguranca-cibernetica-para-empresas-proteja-seus-dados/': '/ciberseguranca-para-empresas-proteja-seus-dados/',
+  // Erros de digitação nos links dos posts
+  '/boas-praticas-de-ciberseganca-com-autenticacao-multifator/': '/boas-praticas-de-ciberseguranca-com-autenticacao-multifator/',
+  '/melhores-praticas-para-gerenciamento-de-garantias-e-rma-de-ativos-de-rede-com-integracao-a-cmdb-e-rastreamamento-automatico-de-sns-em-ambientes-distribuidos/':
+    '/melhores-praticas-para-gerenciamento-de-garantias-e-rma-de-ativos-de-rede-com-integracao-a-cmdb-e-rastreamento-automatico-de-sns-em-ambientes-distribuidos/',
 };
 
 const PAGES = new Set([

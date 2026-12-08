@@ -31,6 +31,12 @@
 /gestao-de-ti-2/ /categoria/gestao-de-ti/ 301
 /videomonitoramento/ /categoria/videomonitoramento/ 301
 /armazenamento-de-dados/ /cloud/ 301
+# URLs do WordPress atual sem post próprio aqui (post vazio no WP e slugs antigos que o WP já redireciona)
+/seguranca-cibernetica-2/ /inteligencia-cibernetica/ 301
+/protecao-cibernetica-estrategias-para-proteger-sua-empresa-contra-ataques/ /como-garantir-protecao-contra-ataques-hacker-em-empresas-e-fortalecer-a-ciberseguranca-com-medidas-praticas/ 301
+/next-generation-firewall-ngfw-facil-para-empresas/ /next-generation-firewall-ngfw-protecao-de-rede-avancada/ 301
+/controle-de-acesso-a-rede-empresarial-nac/ /nac-controle-acesso-rede-corporativa/ 301
+/o-que-e-zero-trust-na-ciberseguranca/ /zezero-trust-no-setor-financeiro-como-bancos-evitam-multas-milionarias-e-protegem-reputacao/ 301
 /ebooks/* /blog/ 302
 /wp-login.php / 302
 /wp-admin/ / 302

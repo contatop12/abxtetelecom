@@ -372,6 +372,19 @@ html.menu-open { overflow: hidden; }
 .post-card__link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
 .post-card__media { aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }
 .post-card__media picture, .post-card__img { width: 100%; height: 100%; }
+/* post sem imagem: fundo da marca (grade de pontos + brilho) com o nome da categoria */
+.post-card__media--empty {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.1rem 1.2rem;
+  background:
+    radial-gradient(80% 90% at 85% 15%, rgb(1 113 185 / 0.45), transparent 70%),
+    radial-gradient(rgb(111 179 224 / 0.28) 1.2px, transparent 1.4px) 0 0 / 18px 18px,
+    var(--navy-900);
+}
+.post-card__media--empty span { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1; color: var(--white); text-transform: uppercase; letter-spacing: 0.01em; max-width: 12ch; }
+.post-card__media--empty::after { content: ""; position: absolute; left: 1.2rem; top: 1.1rem; width: 2.5rem; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--signal)); box-shadow: 0 0 10px var(--signal); }
 .post-card__img { object-fit: cover; transition: transform 0.7s var(--ease-out); }
 .post-card__link:hover .post-card__img { transform: scale(1.04); }
 .post-card__body { padding-top: 1.1rem; }
@@ -424,6 +437,7 @@ html.menu-open { overflow: hidden; }
 .article-hero__meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.5rem; font-size: 0.9rem; color: rgb(255 255 255 / 0.7); }
 .article-hero__meta span { display: inline-flex; align-items: center; gap: 0.45rem; }
 .article-hero__meta .icon { color: var(--signal); width: 1.05em; height: 1.05em; }
+.article-hero--plain { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
 .article__body { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
 .article__cover { margin: calc(-1 * clamp(3.5rem, 7vw, 5rem)) 0 0; border-radius: var(--radius-l); overflow: hidden; box-shadow: 0 30px 60px -30px rgb(11 20 48 / 0.45); background: var(--paper-2); }
 .article__cover img { width: 100%; }

@@ -59,6 +59,36 @@ export const categoryInfo: Record<string, { name: string; intro: string; solutio
     intro: 'Servidores, storage, redes e data center: como planejar e modernizar a infraestrutura de TI da empresa.',
     solution: 'servicos-de-t-i',
   },
+  ciberseguranca: {
+    name: 'Cibersegurança',
+    intro: 'Firewall, Zero Trust, NAC, EDR, SIEM e resposta a incidentes: estratégias práticas para proteger a empresa contra ataques e vazamentos.',
+    solution: 'inteligencia-cibernetica',
+  },
+  conectividade: {
+    name: 'Conectividade',
+    intro: 'Internet corporativa, fibra óptica, SD-WAN e Wi-Fi: como manter matriz e filiais conectadas com estabilidade e segurança.',
+    solution: 'conectividade',
+  },
+  'comunicacao-unificada': {
+    name: 'Comunicação Unificada',
+    intro: 'Voz, vídeo, mensagens e colaboração em uma única plataforma: como integrar a comunicação da empresa e ganhar produtividade.',
+    solution: 'comunicacao-unificada-uc',
+  },
+  'telefonia-em-nuvem': {
+    name: 'Telefonia em Nuvem',
+    intro: 'Telefonia em nuvem e PABX virtual: como funciona, quanto economiza e como integrar ao CRM e ao atendimento.',
+    solution: 'telefonia-em-nuvem',
+  },
+  radiocomunicacao: {
+    name: 'Radiocomunicação',
+    intro: 'Rádios digitais DMR e comunicação crítica para segurança, indústria, logística e operações que não podem parar.',
+    solution: 'radiocomunicacao',
+  },
+  'solucao-de-colaboracao-empresarial': {
+    name: 'Solução de Colaboração Empresarial',
+    intro: 'Videoconferência, telas interativas e salas de reunião inteligentes para equipes presenciais, remotas e híbridas.',
+    solution: 'solucoes-de-colaboracao',
+  },
 };
 
 let cached: Post[] | null = null;

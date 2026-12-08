@@ -63,13 +63,19 @@ export function faqHtml(items: { q: string; a: string }[], ctx: Ctx, title = 'Pe
 </div>`;
 }
 
+/** Área de imagem do card; post sem imagem ganha um fundo da marca com o nome da categoria. */
+export function postMedia(p: Post, img: string) {
+  if (img) return `<div class="post-card__media">${img}</div>`;
+  return `<div class="post-card__media post-card__media--empty" aria-hidden="true"><span>${esc(categoryInfo[p.categorySlug]?.name ?? p.category)}</span></div>`;
+}
+
 export async function postCard(p: Post, ctx: Ctx, headingTag = 'h3') {
   const img = p.image
     ? await picture(p.image, p.imageAlt, ctx, { sizes: '(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw', widths: [360, 560, 760], cls: 'post-card__img' })
     : '';
   return `<article class="post-card">
   <a class="post-card__link" href="${postUrl(p)}">
-    <div class="post-card__media">${img}</div>
+    ${postMedia(p, img)}
     <div class="post-card__body">
       <p class="post-card__meta"><span class="post-card__cat">${esc(categoryInfo[p.categorySlug]?.name ?? p.category)}</span><time datetime="${p.date}">${formatDate(p.date)}</time></p>
       <${headingTag} class="post-card__title">${esc(p.title)}</${headingTag}>

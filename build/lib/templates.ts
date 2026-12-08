@@ -4,7 +4,7 @@
  */
 import { esc, abs, ids, type PageMeta } from './seo.ts';
 import { icon } from './icons.ts';
-import { faqHtml, postCard, picture, type Ctx } from './components.ts';
+import { faqHtml, postCard, postMedia, picture, type Ctx } from './components.ts';
 import { solutions, type Solution } from '../../content/solucoes.ts';
 import { site } from './site.ts';
 import { categoryInfo, categoryUrl, formatDate, postUrl, readingTime, relatedPosts, postsMatching, type Post } from './posts.ts';
@@ -204,7 +204,7 @@ export async function postPage(p: Post, ctx: Ctx): Promise<string> {
   const mins = readingTime(p.words);
   return `<div class="read-progress" aria-hidden="true"><span data-progress></span></div>
 <article class="article">
-  <header class="article-hero">
+  <header class="article-hero${p.image ? '' : ' article-hero--plain'}">
     <div class="wrap wrap--article">
       <x-breadcrumbs dark></x-breadcrumbs>
       <a class="article-hero__cat" href="${categoryUrl(p.categorySlug)}">${esc(cat?.name ?? p.category)}</a>
@@ -315,7 +315,7 @@ async function featuredCard(p: Post, ctx: Ctx) {
   const img = p.image ? await picture(p.image, p.imageAlt, ctx, { priority: true, sizes: '(min-width: 1100px) 640px, 100vw', widths: [400, 640, 960, 1280], cls: 'post-card__img' }) : '';
   return `<article class="post-card post-card--featured">
   <a class="post-card__link" href="${postUrl(p)}">
-    <div class="post-card__media">${img}</div>
+    ${postMedia(p, img)}
     <div class="post-card__body">
       <p class="post-card__meta"><span class="post-card__cat">${esc(categoryInfo[p.categorySlug]?.name ?? p.category)}</span><time datetime="${p.date}">${formatDate(p.date)}</time></p>
       <h2 class="post-card__title">${esc(p.title)}</h2>
