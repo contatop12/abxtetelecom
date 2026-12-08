@@ -32,6 +32,9 @@ type Lead = {
   solucao: string;
   mensagem: string;
   origem: string;
+  landing: string;
+  referrer: string;
+  utm: Record<string, string>;
   consentimento: boolean;
   recebido_em: string;
   ip_pais: string;
@@ -43,6 +46,19 @@ const json = (body: unknown, status = 200) =>
 const redirect = (url: URL, path: string) => Response.redirect(new URL(path, url.origin).toString(), 303);
 
 const clean = (v: FormDataEntryValue | null, max: number) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max) : '');
+
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'gbraid', 'wbraid'];
+
+function parseUtm(raw: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  try {
+    const o = JSON.parse(raw) as Record<string, unknown>;
+    for (const k of UTM_KEYS) if (typeof o[k] === 'string' && o[k]) out[k] = (o[k] as string).slice(0, 200);
+  } catch {
+    /* ignora JSON inválido */
+  }
+  return out;
+}
 
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
@@ -61,7 +77,7 @@ async function deliver(lead: Lead, env: Env): Promise<boolean> {
 
   if (env.RESEND_API_KEY && env.LEAD_TO && env.LEAD_FROM) {
     const rows = Object.entries(lead)
-      .map(([k, v]) => `<tr><th align="left" style="padding:4px 12px 4px 0">${k}</th><td>${escapeHtml(String(v)).replace(/\n/g, '<br>')}</td></tr>`)
+      .map(([k, v]) => `<tr><th align="left" style="padding:4px 12px 4px 0">${k}</th><td>${escapeHtml(typeof v === 'object' ? JSON.stringify(v) : String(v)).replace(/\n/g, '<br>')}</td></tr>`)
       .join('');
     jobs.push(
       fetch('https://api.resend.com/emails', {
@@ -118,6 +134,9 @@ async function contato(request: Request, env: Env): Promise<Response> {
     solucao: clean(form.get('solucao'), 120),
     mensagem: clean(form.get('mensagem'), 2000),
     origem: clean(form.get('origem'), 500),
+    landing: clean(form.get('landing'), 300),
+    referrer: clean(form.get('referrer'), 300),
+    utm: parseUtm(clean(form.get('utm_json'), 2000)),
     consentimento: clean(form.get('consentimento'), 5) === 'sim',
     recebido_em: new Date().toISOString(),
     ip_pais: request.headers.get('cf-ipcountry') ?? '',

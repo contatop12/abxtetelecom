@@ -7,8 +7,9 @@ import { initReveal, initCounters, initNoc, initClocks, initMap, initMagnetic, i
 import { initSwitch, initTabs, initMapFacades, initTracking } from './modules/widgets.ts';
 import { initForms } from './modules/form.ts';
 import { initConsent } from './modules/consent.ts';
+import { captureAttribution } from './modules/attribution.ts';
 
-const steps = [initConsent, initHeader, initReveal, initClocks, initMap, initNoc, initCounters, initSwitch, initTabs, initForms, initMapFacades, initMagnetic, initProgress, initTracking];
+const steps = [captureAttribution, initConsent, initHeader, initReveal, initClocks, initMap, initNoc, initCounters, initSwitch, initTabs, initForms, initMapFacades, initMagnetic, initProgress, initTracking];
 
 for (const step of steps) {
   try {

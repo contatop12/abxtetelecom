@@ -3,6 +3,7 @@
  * e plano B pelo WhatsApp quando o envio não for possível.
  */
 import { $, $$, track } from './util.ts';
+import { ATTR_KEYS, getAttribution } from './attribution.ts';
 
 const messages: Record<string, string> = {
   nome: 'Informe o seu nome.',
@@ -91,11 +92,13 @@ export function initForms() {
     const origem = $<HTMLInputElement>('input[name="origem"]', form);
     if (origem) {
       const p = new URLSearchParams(location.search);
-      const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid']
-        .filter((k) => p.get(k))
-        .map((k) => `${k}=${p.get(k)}`)
-        .join('&');
-      origem.value = [location.pathname, utm, document.referrer && `ref=${document.referrer}`].filter(Boolean).join(' | ').slice(0, 500);
+      const fromUrl = ATTR_KEYS.filter((k) => p.get(k)).map((k) => [k, p.get(k)!] as const);
+      // Sem UTMs na página atual, usa a atribuição guardada na primeira visita da campanha
+      const stored = getAttribution();
+      const pairs = fromUrl.length ? fromUrl : Object.entries(stored.utm);
+      const utm = pairs.map(([k, v]) => `${k}=${v}`).join('&');
+      const ref = document.referrer || stored.referrer;
+      origem.value = [location.pathname, utm, ref && `ref=${ref}`].filter(Boolean).join(' | ').slice(0, 500);
     }
 
     const tel = $<HTMLInputElement>('input[name="telefone"]', form);
@@ -129,6 +132,10 @@ export function initForms() {
         return;
       }
       const data = new FormData(form);
+      const attr = getAttribution();
+      data.set('utm_json', JSON.stringify(attr.utm));
+      data.set('landing', attr.landing);
+      data.set('referrer', attr.referrer);
       form.classList.add('is-sending');
       submit.disabled = true;
       const label = $('span', submit);
