@@ -69,7 +69,8 @@ const targets = browserslistToTargets(['chrome >= 100', 'firefox >= 100', 'safar
 
 async function buildCss(fontCss: string) {
   const crit = await readFile(join(paths.css, 'critical.css'), 'utf8');
-  const main = await readFile(join(paths.css, 'main.css'), 'utf8');
+  // consent.css (aviso de cookies) vai depois de main.css para sobrepor as regras antigas de .consent
+  const main = (await readFile(join(paths.css, 'main.css'), 'utf8')) + '\n' + (await readFile(join(paths.css, 'consent.css'), 'utf8'));
   const min = (code: string, filename: string) =>
     transform({ filename, code: Buffer.from(code), minify: true, targets, drafts: { customMedia: true } }).code.toString();
   const criticalCss = fontCss + min(crit, 'critical.css');

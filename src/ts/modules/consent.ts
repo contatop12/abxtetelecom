@@ -1,25 +1,19 @@
 /**
- * Consentimento de cookies (LGPD) + Google Tag Manager.
- * O GTM só é carregado no domínio de produção e depois que a pessoa aceita.
- * Consent Mode v2 é informado antes do carregamento.
+ * Aviso de cookies (LGPD) + Google Tag Manager.
+ * O GTM carrega desde a primeira visita (só no domínio de produção), com o Consent Mode em "granted".
+ * Quem já recusou ("Não quero") tem o padrão "denied" e o GTM nem é carregado.
+ * Escolha guardada por 12 meses em localStorage + cookie próprio.
  */
-import { $ } from './util.ts';
+import { $, consentChoice, CONSENT_KEY, type ConsentChoice } from './util.ts';
 
-const KEY = 'abx-consent';
-type Choice = 'yes' | 'no';
+const MAX_AGE = 60 * 60 * 24 * 365;
+const TRACKING_COOKIES = /^(_ga.*|_gid|_gat.*|_gcl_.*|_fbp|_fbc|_clck|_clsk)$/;
 
-function read(): Choice | null {
+function save(v: ConsentChoice) {
   try {
-    const v = localStorage.getItem(KEY);
-    return v === 'yes' || v === 'no' ? v : null;
-  } catch {
-    return null;
-  }
-}
-function save(v: Choice) {
-  try {
-    localStorage.setItem(KEY, v);
+    localStorage.setItem(CONSENT_KEY, JSON.stringify({ v, ts: Date.now() }));
   } catch {}
+  document.cookie = `${CONSENT_KEY}=${v}; max-age=${MAX_AGE}; path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
 }
 
 function gtag(..._args: unknown[]) {
@@ -40,34 +34,46 @@ function loadGtm() {
   document.head.append(s);
 }
 
-function apply(v: Choice) {
-  const state = v === 'yes' ? 'granted' : 'denied';
-  gtag('consent', 'update', { analytics_storage: state, ad_storage: state, ad_user_data: state, ad_personalization: state });
-  if (v === 'yes') loadGtm();
+/** Apaga cookies de rastreamento no host atual e nos domínios pai. */
+function deleteTrackingCookies() {
+  const parts = location.hostname.split('.');
+  const domains = ['']; // sem atributo domain = host atual
+  for (let i = 0; i < parts.length - 1; i++) domains.push(`; domain=.${parts.slice(i).join('.')}`, `; domain=${parts.slice(i).join('.')}`);
+  for (const pair of document.cookie.split(';')) {
+    const name = pair.split('=')[0].trim();
+    if (!TRACKING_COOKIES.test(name)) continue;
+    for (const d of domains) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+  }
+}
+
+function revoke() {
+  gtag('consent', 'update', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  const w = window as unknown as { fbq?: (...a: unknown[]) => void; clarity?: (...a: unknown[]) => void };
+  if (typeof w.fbq === 'function') w.fbq('consent', 'revoke');
+  if (typeof w.clarity === 'function') w.clarity('consent', false);
+  deleteTrackingCookies();
 }
 
 export function initConsent() {
-  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
-  const banner = $('[data-consent]');
-  const choice = read();
-  const show = () => {
-    if (banner) banner.hidden = false;
-  };
-  if (choice) apply(choice);
-  else setTimeout(show, 1200);
+  const choice = consentChoice();
+  const state = choice === 'no' ? 'denied' : 'granted';
+  gtag('consent', 'default', { analytics_storage: state, ad_storage: state, ad_user_data: state, ad_personalization: state });
+  if (choice === 'no') {
+    deleteTrackingCookies();
+  } else {
+    loadGtm();
+  }
 
-  banner?.addEventListener('click', (e) => {
+  const banner = $('[data-consent]');
+  if (!banner) return;
+  if (!choice) setTimeout(() => (banner.hidden = false), 800);
+
+  banner.addEventListener('click', (e) => {
     const btn = (e.target as Element).closest<HTMLElement>('[data-consent-choice]');
     if (!btn) return;
-    const v = btn.dataset.consentChoice as Choice;
+    const v = btn.dataset.consentChoice as ConsentChoice;
     save(v);
-    apply(v);
+    if (v === 'no') revoke();
     banner.hidden = true;
-  });
-  document.addEventListener('click', (e) => {
-    if ((e.target as Element).closest('[data-consent-open]')) {
-      show();
-      $<HTMLButtonElement>('[data-consent-choice="yes"]', banner ?? undefined)?.focus();
-    }
   });
 }

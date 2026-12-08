@@ -109,17 +109,17 @@ export function footer() {
   <div class="site-footer__bottom">
     <div class="wrap site-footer__bottom-inner">
       <p>© ${year} ${site.legalName}. Todos os direitos reservados.</p>
-      <ul class="site-footer__legal">${legalNav.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}<li><button type="button" class="linklike" data-consent-open>Preferências de cookies</button></li></ul>
+      <ul class="site-footer__legal">${legalNav.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}</ul>
       <p class="credit">Desenvolvido por <a href="https://p12digital.com.br/" target="_blank" rel="noopener">P12 Digital</a></p>
     </div>
   </div>
 </footer>
 <a class="wa-float" href="${waLink()}" target="_blank" rel="noopener" aria-label="Falar com a ABX Telecom no WhatsApp" data-track="whatsapp_flutuante">${icon('whatsapp')}</a>
 <div class="consent" role="region" aria-label="Aviso de cookies" data-consent hidden>
-  <p>Usamos cookies para medir a audiência e melhorar o site. Veja a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+  <p>Usamos cookies para melhorar sua experiência e medir o desempenho do site. <a href="/politica-de-privacidade/">Privacidade</a></p>
   <div class="consent__actions">
-    <button type="button" class="btn btn--small btn--line" data-consent-choice="no">Recusar</button>
-    <button type="button" class="btn btn--small btn--signal" data-consent-choice="yes">Aceitar</button>
+    <button type="button" class="btn btn--small btn--signal" data-consent-choice="yes">Entendi</button>
+    <button type="button" class="consent__no" data-consent-choice="no">Não quero</button>
   </div>
 </div>`;
 }

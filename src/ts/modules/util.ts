@@ -19,6 +19,23 @@ export function onceVisible(els: Element[], cb: (el: Element) => void, options: 
   els.forEach((el) => io.observe(el));
 }
 
+export const CONSENT_KEY = 'abx-consent';
+export type ConsentChoice = 'yes' | 'no';
+
+/** Escolha de cookies guardada (null = ainda não respondeu; expira em 12 meses). */
+export function consentChoice(): ConsentChoice | null {
+  try {
+    const raw = localStorage.getItem(CONSENT_KEY);
+    if (raw) {
+      const o = JSON.parse(raw) as { v?: string; ts?: number };
+      if ((o.v === 'yes' || o.v === 'no') && typeof o.ts === 'number' && Date.now() - o.ts < 365 * 864e5) return o.v;
+    }
+  } catch {}
+  const m = document.cookie.match(new RegExp(`(?:^|; )${CONSENT_KEY}=(yes|no)`));
+  return m ? (m[1] as ConsentChoice) : null;
+}
+
 export function track(event: string, data: Record<string, unknown> = {}) {
+  if (consentChoice() === 'no') return;
   (window.dataLayer ??= []).push({ event, ...data });
 }
