@@ -1,0 +1,69 @@
+# Redirecionamentos 301 dos endereços antigos (WordPress) para os atuais.
+# Regras estáticas primeiro, dinâmicas depois.
+
+/conectividade-3/ /conectividade/ 301
+/conectividade-3 /conectividade/ 301
+/home/ / 301
+/blog/page/1/ /blog/ 301
+/feed/ /feed.xml 301
+/feed /feed.xml 301
+/blog/feed/ /feed.xml 301
+/comments/feed/ /feed.xml 301
+/sitemap_index.xml /sitemap.xml 301
+/wp-sitemap.xml /sitemap.xml 301
+/post-sitemap.xml /sitemap.xml 301
+/page-sitemap.xml /sitemap.xml 301
+/category-sitemap.xml /sitemap.xml 301
+/llm.txt /llms.txt 301
+# Páginas da versão de produção anterior (links encontrados nos próprios posts)
+/fale-conosco/ /contato/ 301
+/quem-somos/ /sobre-nos/ 301
+/produtos-solucoes/ /solucoes/ 301
+/produtos-solucoes/seguranca-cibernetica/ /inteligencia-cibernetica/ 301
+/produtos-solucoes/ativos-de-rede/ /conectividade/ 301
+/produtos-solucoes/storage-corporativo/ /cloud/ 301
+/produtos-solucoes/data-center/ /cloud/ 301
+/produtos-solucoes/sistemas-de-comunicacao-e-telefonia/ /comunicacao-unificada-uc/ 301
+/produtos-solucoes/video-monitoramento-ip/ /cftv/ 301
+/servicos/ /servicos-de-t-i/ 301
+/servicos/customizacao-integracao-sistemas-solucoes/ /servicos-de-t-i/ 301
+/servicos/manutencao-equipamentos-telecomunicaoes-ti/ /servicos-de-t-i/ 301
+/gestao-de-ti-2/ /categoria/gestao-de-ti/ 301
+/videomonitoramento/ /categoria/videomonitoramento/ 301
+/armazenamento-de-dados/ /cloud/ 301
+/ebooks/* /blog/ 302
+/wp-login.php / 302
+/wp-admin/ / 302
+/xmlrpc.php / 302
+
+# Paginação e listas do WordPress
+/page/:n/ /blog/pagina/:n/ 301
+/blog/page/:n/ /blog/pagina/:n/ 301
+/category/:cat/page/:n/ /categoria/:cat/pagina/:n/ 301
+/category/:cat/ /categoria/:cat/ 301
+/blog/category/:cat/ /categoria/:cat/ 301
+/categoria/:cat/page/:n/ /categoria/:cat/pagina/:n/ 301
+/tag/* /blog/ 301
+/author/* /sobre-nos/ 301
+
+# Permalinks antigos com categoria ou data: /<categoria>/<slug>/ e /blog/AAAA/MM/DD/<slug>/ → /<slug>/
+/blog/:y/:m/:d/:slug/ /:slug/ 301
+/sistema-de-comunicacao/:slug/ /:slug/ 301
+/ativos-de-rede/:slug/ /:slug/ 301
+/seguranca-da-informacao/:slug/ /:slug/ 301
+/tecnologia-da-informacao-e-comunicacao/:slug/ /:slug/ 301
+/gestao-de-ativos/:slug/ /:slug/ 301
+/gestao-de-ti/:slug/ /:slug/ 301
+/infraestrutura-de-ti/:slug/ /:slug/ 301
+/videomonitoramento/:slug/ /:slug/ 301
+/armazenamento-de-dados/:slug/ /:slug/ 301
+/servidores/:slug/ /:slug/ 301
+/business/:slug/ /:slug/ 301
+/produtos-solucoes/* /solucoes/ 301
+
+# Posts antigos em /blog/<slug>/ agora ficam em /<slug>/
+/blog/:slug/ /:slug/ 301
+/blog/:slug /:slug/ 301
+
+# Web stories da versão anterior ainda não migradas
+/web-stories/* /blog/ 302

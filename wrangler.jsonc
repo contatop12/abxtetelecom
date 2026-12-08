@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "abxtelecom-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+
+  // O build gera o site estático em dist/ antes de cada deploy e do wrangler dev
+  "build": {
+    "command": "npm run build",
+    "watch_dir": ["src", "content", "build"]
+  },
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Só a API passa pelo Worker; o resto sai direto do cache de assets
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Limite de envios do formulário por IP (5 por minuto)
+  "ratelimits": [
+    {
+      "name": "LEAD_LIMITER",
+      "namespace_id": "4207",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+
+  // Destino dos leads por e-mail (opcional, exige o secret RESEND_API_KEY).
+  // Webhook: `npx wrangler secret put LEAD_WEBHOOK_URL`
+  "vars": {
+    "LEAD_TO": "vendas@abxtelecom.com.br",
+    "LEAD_FROM": "Site ABX Telecom <site@abxtelecom.com.br>"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
