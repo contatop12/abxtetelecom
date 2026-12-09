@@ -1,5 +1,5 @@
 /**
- * ABX Telecom — script do site (ESM, carregado com defer).
+ * ABX Soluções — script do site (ESM, carregado com defer).
  * Cada módulo verifica se o elemento existe na página; nada aqui bloqueia a renderização.
  */
 import { initHeader } from './modules/header.ts';

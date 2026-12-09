@@ -8,6 +8,8 @@
  *   /produtos-solucoes/..., /fale-conosco/, /quem-somos/     → página equivalente do site novo
  * Quando o destino não existe no site novo (post que só existe na produção, e-book removido),
  * o link é retirado e o texto fica. Imagens que não puderam ser baixadas saem junto com o link.
+ * Também troca o nome antigo da marca ("ABX Telecom") pelo atual ("ABX Soluções") em todos os campos;
+ * a razão social "ABX Telecomunicações", URLs e e-mails não mudam.
  *
  * Uso: npx tsx tools/fix-links.ts   (roda sozinho depois do import:wp)
  */
@@ -83,7 +85,11 @@ export function resolveLegacy(href: string): string | null {
   return null;
 }
 
+/** Nome atual da marca no lugar do antigo. O \b depois de "Telecom" preserva "Telecomunicações". */
+export const renameBrand = (s: string) => s.replace(/\bABX TELECOM\b/g, 'ABX SOLUÇÕES').replace(/\bABX Telecom\b/gi, 'ABX Soluções');
+
 let changed = 0;
+let renamed = 0;
 let unwrapped = 0;
 let removedFigures = 0;
 const unresolved = new Map<string, number>();
@@ -121,11 +127,12 @@ for (const f of files) {
     }
   });
 
-  if (dirty) {
-    post.html = $.html();
-    writeFileSync(file, JSON.stringify(post, null, 2) + '\n');
-  }
+  if (dirty) post.html = $.html();
+  const json = JSON.stringify(post, null, 2) + '\n';
+  const out = renameBrand(json);
+  if (out !== json) renamed++;
+  if (dirty || out !== json) writeFileSync(file, out);
 }
 
-console.log(`Links reescritos: ${changed} · links retirados (sem destino): ${unwrapped} · figuras removidas: ${removedFigures}`);
+console.log(`Links reescritos: ${changed} · links retirados (sem destino): ${unwrapped} · figuras removidas: ${removedFigures} · posts com a marca atualizada: ${renamed}`);
 if (unresolved.size) console.log('Sem destino no site novo:\n  ' + [...unresolved].map(([h, n]) => `${n}× ${h}`).join('\n  '));

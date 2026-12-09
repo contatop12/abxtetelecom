@@ -2,7 +2,7 @@
   "name": "abxtelecom-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Site estático da ABX Telecom — HTML, CSS e TypeScript, publicado no Cloudflare Workers.",
+  "description": "Site estático da ABX Soluções — HTML, CSS e TypeScript, publicado no Cloudflare Workers.",
   "type": "module",
   "scripts": {
     "dev": "tsx build/dev.ts",

@@ -48,7 +48,7 @@ export const solutions: Solution[] = [
     hero: ['site/comunicacao-unificada-1.png', 'site/comunicacao-unificada-2.png', 'site/comunicacao-unificada-3.png', 'site/comunicacao-unificada-4.png'],
     definition: {
       q: 'O que é comunicação unificada (UC)?',
-      a: 'Comunicação unificada é a integração de telefonia IP, videoconferência, mensagens instantâneas e e-mail em uma única plataforma, acessível de qualquer dispositivo. A ABX Telecom projeta e implanta soluções de UC com PABX IP, SBC, terminais SIP e DECT e integração ao Microsoft Teams.',
+      a: 'Comunicação unificada é a integração de telefonia IP, videoconferência, mensagens instantâneas e e-mail em uma única plataforma, acessível de qualquer dispositivo. A ABX Soluções projeta e implanta soluções de UC com PABX IP, SBC, terminais SIP e DECT e integração ao Microsoft Teams.',
     },
     servicesTitle: 'O que compõe a solução',
     servicesIntro: 'Escolha um componente para ver o que ele faz na sua operação.',
@@ -85,7 +85,7 @@ export const solutions: Solution[] = [
       { title: 'Competitividade', text: 'Serviço superior e resposta rápida às mudanças do mercado.' },
     ],
     faq: [
-      { q: 'A comunicação unificada funciona com o Microsoft Teams?', a: 'Sim. A ABX Telecom fornece terminais SIP e softphones integrados ao Microsoft Teams, que permitem fazer chamadas de voz e vídeo e participar de reuniões dentro do Teams.' },
+      { q: 'A comunicação unificada funciona com o Microsoft Teams?', a: 'Sim. A ABX Soluções fornece terminais SIP e softphones integrados ao Microsoft Teams, que permitem fazer chamadas de voz e vídeo e participar de reuniões dentro do Teams.' },
       { q: 'Para que serve um Session Border Controller (SBC)?', a: 'O SBC controla o tráfego de mídia em tempo real entre redes diferentes. Ele protege as chamadas VoIP e as videoconferências e garante interoperabilidade e qualidade entre sistemas.' },
       { q: 'A comunicação unificada reduz custos?', a: 'Sim. Ao consolidar telefonia, vídeo e mensagens em uma plataforma, a empresa economiza em manutenção, licenciamento e infraestrutura, além de otimizar o atendimento e a comunicação interna.' },
     ],
@@ -164,7 +164,7 @@ export const solutions: Solution[] = [
     hero: ['site/terminais-sip-softphones-teams.jpg', 'site/ucc-chat-e-video.jpg', 'site/reuniao-parceria-empresarial.png', 'site/equipe-abx-reuniao-2.jpg'],
     definition: {
       q: 'O que são soluções de colaboração?',
-      a: 'São equipamentos e sistemas que facilitam o trabalho em equipe em reuniões presenciais e remotas, como telas interativas sensíveis ao toque e kits de videoconferência com câmera de alta definição e áudio de qualidade. A ABX Telecom fornece telas Huawei, Horion e Yealink e videoconferência Yealink.',
+      a: 'São equipamentos e sistemas que facilitam o trabalho em equipe em reuniões presenciais e remotas, como telas interativas sensíveis ao toque e kits de videoconferência com câmera de alta definição e áudio de qualidade. A ABX Soluções fornece telas Huawei, Horion e Yealink e videoconferência Yealink.',
     },
     servicesTitle: 'O que oferecemos',
     servicesIntro: 'Equipamentos para cada tipo de sala.',
@@ -442,7 +442,7 @@ export const solutions: Solution[] = [
     hero: ['site/radiocomunicacao-1.jpg', 'site/radiocomunicacao-2.jpg', 'site/radiocomunicacao-3.jpg', 'site/radiocomunicacao-4.jpg'],
     definition: {
       q: 'O que é radiocomunicação empresarial?',
-      a: 'É a comunicação por rádios bidirecionais e sistemas de despacho que conecta equipes de campo instantaneamente, sem depender de rede celular. A ABX Telecom trabalha com rádios Hytera, com gestão de frota e integração a sistemas como ERP e rastreamento de ativos.',
+      a: 'É a comunicação por rádios bidirecionais e sistemas de despacho que conecta equipes de campo instantaneamente, sem depender de rede celular. A ABX Soluções trabalha com rádios Hytera, com gestão de frota e integração a sistemas como ERP e rastreamento de ativos.',
     },
     servicesTitle: 'O que a solução inclui',
     servicesIntro: 'Do rádio na mão da equipe à integração com seus sistemas.',
@@ -472,7 +472,7 @@ export const solutions: Solution[] = [
       { title: 'Redução de custos operacionais', text: 'Processos otimizados e recursos melhor aproveitados.' },
     ],
     faq: [
-      { q: 'Qual marca de rádio a ABX Telecom trabalha?', a: 'Hytera, com rádios bidirecionais, sistemas de despacho e equipamentos de comunicação sem fio.' },
+      { q: 'Qual marca de rádio a ABX Soluções trabalha?', a: 'Hytera, com rádios bidirecionais, sistemas de despacho e equipamentos de comunicação sem fio.' },
       { q: 'A radiocomunicação ajuda na gestão de frota?', a: 'Sim. A solução inclui rastreamento da localização em tempo real, monitoramento de combustível e planejamento de rotas.' },
       { q: 'É possível integrar os rádios ao ERP da empresa?', a: 'Sim. A radiocomunicação pode ser integrada a sistemas de gestão como ERP, rastreamento de ativos e controle de inventário.' },
     ],
@@ -492,7 +492,7 @@ export const solutions: Solution[] = [
     hero: ['site/noc-operador-monitoramento.png', 'site/soc-analista-seguranca.png', 'site/servicos-gerenciados-ti.png', 'site/projetos-wlan.png'],
     definition: {
       q: 'O que são serviços gerenciados de TI?',
-      a: 'São serviços em que uma empresa especializada assume o monitoramento, a manutenção e a evolução da infraestrutura de TI do cliente. Na ABX Telecom incluem NOC (Centro de Operações de Rede) 24/7, SOC (Centro de Operações de Segurança), serviços gerenciados e projetos de WLAN, segurança e cloud.',
+      a: 'São serviços em que uma empresa especializada assume o monitoramento, a manutenção e a evolução da infraestrutura de TI do cliente. Na ABX Soluções incluem NOC (Centro de Operações de Rede) 24/7, SOC (Centro de Operações de Segurança), serviços gerenciados e projetos de WLAN, segurança e cloud.',
     },
     servicesTitle: 'Serviços e projetos',
     servicesIntro: 'Operação contínua e projetos que fazem a TI evoluir.',

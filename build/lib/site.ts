@@ -5,7 +5,7 @@
 export const site = {
   /** Marca atual (logo, títulos, schema), igual ao site oficial. */
   name: 'ABX Soluções',
-  /** Nome antigo, ainda usado em textos do cliente e no domínio. */
+  /** Nome antigo da marca: continua no domínio (abxtelecom.com.br) e em buscas; vai como alternateName no schema. */
   alternateName: 'ABX Telecom',
   legalName: 'ABX Telecomunicações',
   url: 'https://abxtelecom.com.br',
@@ -96,7 +96,7 @@ export const pillars = [
 export const reasons = [
   {
     title: 'Personalização e consultoria especializada',
-    text: 'A ABX Telecom se destaca pela consultoria e pelo desenvolvimento de soluções personalizadas, garantindo que cada cliente receba atendimento específico às suas necessidades.',
+    text: 'A ABX Soluções se destaca pela consultoria e pelo desenvolvimento de soluções personalizadas, garantindo que cada cliente receba atendimento específico às suas necessidades.',
   },
   {
     title: 'Inovação e suporte contínuo',
@@ -281,11 +281,11 @@ export const cases: Case[] = [
 /** Perguntas gerais (home e contato). Respostas baseadas só no que a empresa informa no site. */
 export const generalFaq = [
   {
-    q: 'O que a ABX Telecom faz?',
-    a: 'A ABX Telecom é uma integradora de telecomunicações e TI fundada em 1999. Faz projetos, implantação, suporte técnico 24 horas, consultoria, venda e outsourcing de soluções de comunicação unificada, telefonia em nuvem, conectividade, segurança cibernética, cloud, CFTV e radiocomunicação para empresas e órgãos públicos.',
+    q: 'O que a ABX Soluções faz?',
+    a: 'A ABX Soluções é uma integradora de telecomunicações e TI fundada em 1999. Faz projetos, implantação, suporte técnico 24 horas, consultoria, venda e outsourcing de soluções de comunicação unificada, telefonia em nuvem, conectividade, segurança cibernética, cloud, CFTV e radiocomunicação para empresas e órgãos públicos.',
   },
   {
-    q: 'A ABX Telecom atende em quais regiões?',
+    q: 'A ABX Soluções atende em quais regiões?',
     a: 'Todo o Brasil. A matriz fica na Vila Mariana, em São Paulo (SP), e o escritório regional Sul fica no Centro de Curitiba (PR). A empresa já atendeu mais de 700 cidades e dá suporte a mais de 3.000 localidades.',
   },
   {

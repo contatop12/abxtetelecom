@@ -84,7 +84,7 @@ createServer(async (req, res) => {
     res.writeHead(404, { 'content-type': 'text/plain' });
     res.end('Rode npm run build primeiro.');
   }
-}).listen(PORT, () => console.log(`\n  ABX Telecom → http://localhost:${PORT}\n`));
+}).listen(PORT, () => console.log(`\n  ABX Soluções → http://localhost:${PORT}\n`));
 
 if (!preview) {
   let running = false;
