@@ -10,6 +10,8 @@
  *   Sem nenhum canal configurado, responde 503 e o site oferece o envio pelo WhatsApp.
  */
 
+import { telefoneBrasileiro, temLink } from './antispam.ts';
+
 interface RateLimit {
   limit(opts: { key: string }): Promise<{ success: boolean }>;
 }
@@ -142,10 +144,14 @@ async function contato(request: Request, env: Env): Promise<Response> {
     ip_pais: request.headers.get('cf-ipcountry') ?? '',
   };
 
+  // Link num campo que o visitante digita: spam. Responde "ok" sem entregar nada, como o campo invisível.
+  // (landing, referrer, origem e utm guardam URL de propósito; o e-mail é validado à parte.)
+  if ([lead.nome, lead.empresa, lead.solucao, lead.mensagem].some(temLink)) return wantsJson ? json({ ok: true }) : redirect(url, '/obrigado/');
+
   const invalid =
     !lead.nome ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email) ||
-    lead.telefone.replace(/\D/g, '').length < 10 ||
+    !telefoneBrasileiro(lead.telefone) ||
     !lead.consentimento;
   if (invalid) return fail(422, 'invalid_fields');
 

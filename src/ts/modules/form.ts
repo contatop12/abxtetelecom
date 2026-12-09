@@ -4,11 +4,12 @@
  */
 import { $, $$, track } from './util.ts';
 import { ATTR_KEYS, getAttribution } from './attribution.ts';
+import { telefoneBrasileiro } from '../../../worker/antispam.ts';
 
 const messages: Record<string, string> = {
   nome: 'Informe o seu nome.',
   email: 'Informe um e-mail válido, como nome@empresa.com.br.',
-  telefone: 'Informe um telefone com DDD.',
+  telefone: 'Confira o número: informe DDD e telefone válidos, como (11) 91234-5678.',
   consentimento: 'Marque a autorização para podermos responder.',
 };
 
@@ -39,7 +40,7 @@ function validate(form: HTMLFormElement) {
     const field = input.closest<HTMLElement>('.field')!;
     let ok = input.type === 'checkbox' ? input.checked : input.value.trim().length > 0;
     if (ok && input.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim());
-    if (ok && input.name === 'telefone') ok = input.value.replace(/\D/g, '').length >= 10;
+    if (ok && input.name === 'telefone') ok = !!telefoneBrasileiro(input.value);
     setError(field, ok ? null : messages[input.name] ?? 'Preencha este campo.');
     if (!ok && !first) first = input;
   }
