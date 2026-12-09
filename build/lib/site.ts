@@ -3,7 +3,10 @@
  * Mudou telefone, endereço ou rede social? Edite só aqui.
  */
 export const site = {
-  name: 'ABX Telecom',
+  /** Marca atual (logo, títulos, schema), igual ao site oficial. */
+  name: 'ABX Soluções',
+  /** Nome antigo, ainda usado em textos do cliente e no domínio. */
+  alternateName: 'ABX Telecom',
   legalName: 'ABX Telecomunicações',
   url: 'https://abxtelecom.com.br',
   lang: 'pt-BR',
@@ -50,7 +53,7 @@ export const site = {
   hours: 'NOC e suporte técnico 24 horas, 7 dias por semana.',
 };
 
-export const waLink = (msg = 'Olá! Vim pelo site da ABX Telecom e gostaria de falar com um especialista.') =>
+export const waLink = (msg = `Olá! Vim pelo site da ${site.name} e gostaria de falar com um especialista.`) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
 
 export const years = () => new Date().getFullYear() - site.foundingYear;

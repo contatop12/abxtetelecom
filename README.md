@@ -1,6 +1,6 @@
-# Site ABX Telecom
+# Site ABX Soluções
 
-Site institucional da [ABX Telecom](https://abxtelecom.com.br): integradora de telecom e TI desde 1999.
+Site institucional da [ABX Soluções](https://abxtelecom.com.br) (antiga ABX Telecom): integradora de telecom e TI desde 1999.
 HTML, CSS e TypeScript gerados por um build próprio em Node, publicado no **Cloudflare Workers** (Static Assets + um Worker só para o formulário).
 
 ## Comandos
@@ -23,16 +23,18 @@ Use `PORT=5000 npm run dev` se a porta 4321 estiver ocupada.
 ```text
 content/
   solucoes.ts          as 9 páginas de solução (textos, serviços, FAQ, SEO)
-  posts/*.json         os 121 artigos do blog (importados do WordPress)
+  posts/*.json         os artigos do blog (importados do WordPress)
 src/
   pages/*.html         páginas fixas (home, sobre, cases, parceiros, contato, legais, 404)
   css/critical.css     CSS da primeira dobra (vai inline no <head>)
   css/main.css         restante do CSS (carregado sem bloquear)
   ts/                  scripts do navegador (menu, animações, formulário, cookies/GTM)
   assets/img/          imagens originais (o build gera AVIF e WebP em várias larguras)
+  assets/img/logos/abx-solucoes.svg, abx-marca.svg   logo oficial em vetor (ver "Logo" abaixo)
   static/              _headers, _redirects e arquivos copiados como estão
 build/
-  lib/site.ts          dados da empresa: telefone, endereços, números, clientes, cases, FAQ
+  lib/site.ts          dados da empresa: nome da marca, telefone, endereços, números, clientes, cases, FAQ
+  lib/logo.ts          variações da logo (colorida, negativa, favicon, PNG do schema)
   lib/components.ts    componentes <x-...> usados nas páginas
   lib/templates.ts     modelos das páginas de solução, posts e listas do blog
   lib/seo.ts           metatags, Open Graph e dados estruturados (JSON-LD)
@@ -48,6 +50,21 @@ description: Descrição para buscadores (até ~155 caracteres)
 ogSrc: site/imagem-de-compartilhamento.jpg
 --->
 ```
+
+## Logo
+
+A logo é a oficial do site atual (abxtelecom.com.br), vetorizada sem redesenho a partir do PNG em
+`tools/logo/Logotipo-ABX-Novo.png` (2 cores: azul-marinho `#2b296e` e ciano `#00aeef`). O SVG renderizado
+difere do PNG em ~0,003% dos pixels. Para refazer:
+
+```bash
+pip install potracer numpy pillow
+python -P tools/logo/trace-logo.py tools/logo/Logotipo-ABX-Novo.png src/assets/img/logos
+```
+
+O build gera, sempre a partir desses SVGs: a versão colorida (cabeçalho branco), a negativa com "abx" e
+"SOLUÇÕES" em branco e o ciano mantido (rodapé e imagens de compartilhamento), o favicon com a marca "abx"
+e os ícones do app sobre fundo branco.
 
 ## O que o build gera
 

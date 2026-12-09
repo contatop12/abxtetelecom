@@ -42,7 +42,7 @@ export function organization(logoUrl: string) {
     '@id': ids.org,
     name: site.name,
     legalName: site.legalName,
-    alternateName: ['ABX', 'ABX Telecomunicações', 'ABX Soluções'],
+    alternateName: [site.alternateName, 'ABX', site.legalName],
     url: site.url + '/',
     description: site.description,
     foundingDate: String(site.foundingYear),
@@ -153,7 +153,7 @@ export function head(meta: PageMeta, assets: HeadAssets, logoUrl: string) {
 <meta name="description" content="${esc(meta.description)}">
 <meta name="robots" content="${robots}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#0B1430">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:locale" content="${site.locale}">
@@ -177,7 +177,7 @@ ${meta.published ? `<meta property="article:published_time" content="${meta.publ
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="Blog ABX Telecom" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Blog ${site.name}" href="/feed.xml">
 <link rel="alternate" type="text/plain" title="Resumo para IAs (llms.txt)" href="/llms.txt">
 ${preloads}
 <style>${assets.criticalCss}</style>

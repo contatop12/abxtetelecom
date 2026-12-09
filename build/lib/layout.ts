@@ -39,7 +39,7 @@ export function header(path: string) {
 
   return `<header class="site-header" data-header>
   <div class="site-header__inner wrap">
-    <a class="brand" href="/" aria-label="${site.name}, página inicial"><x-logo variant="white" class="brand__logo" priority></x-logo></a>
+    <a class="brand" href="/" aria-label="${site.name}, página inicial"><x-logo variant="color" class="brand__logo" priority></x-logo></a>
     <nav class="nav" aria-label="Principal" id="menu" data-nav>
       <ul class="nav__list">${items}</ul>
       <div class="nav__extra">
@@ -90,9 +90,9 @@ export function footer() {
       <a class="brand" href="/" aria-label="${site.name}, página inicial"><x-logo variant="white" class="brand__logo"></x-logo></a>
       <p>Integradora de telecom e TI desde ${site.foundingYear}. Comunicações unificadas, conectividade e segurança cibernética com NOC 24/7, em todo o Brasil.</p>
       <ul class="social" aria-label="Redes sociais">
-        <li><a href="${site.social.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn da ABX Telecom">${icon('linkedin')}</a></li>
-        <li><a href="${site.social.instagram}" target="_blank" rel="noopener" aria-label="Instagram da ABX Telecom">${icon('instagram')}</a></li>
-        <li><a href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp da ABX Telecom">${icon('whatsapp')}</a></li>
+        <li><a href="${site.social.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn da ${site.name}">${icon('linkedin')}</a></li>
+        <li><a href="${site.social.instagram}" target="_blank" rel="noopener" aria-label="Instagram da ${site.name}">${icon('instagram')}</a></li>
+        <li><a href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp da ${site.name}">${icon('whatsapp')}</a></li>
       </ul>
     </div>
     <nav class="site-footer__col" aria-labelledby="ft-sol"><h2 class="site-footer__title" id="ft-sol">Soluções</h2><ul>${sol}</ul></nav>
@@ -114,7 +114,7 @@ export function footer() {
     </div>
   </div>
 </footer>
-<a class="wa-float" href="${waLink()}" target="_blank" rel="noopener" aria-label="Falar com a ABX Telecom no WhatsApp" data-track="whatsapp_flutuante">${icon('whatsapp')}</a>
+<a class="wa-float" href="${waLink()}" target="_blank" rel="noopener" aria-label="Falar com a ${site.name} no WhatsApp" data-track="whatsapp_flutuante">${icon('whatsapp')}</a>
 <div class="consent" role="region" aria-label="Aviso de cookies" data-consent hidden>
   <p>Usamos cookies para melhorar sua experiência e medir o desempenho do site. <a href="/politica-de-privacidade/">Privacidade</a></p>
   <div class="consent__actions">

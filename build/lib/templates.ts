@@ -159,7 +159,7 @@ export function solutionMeta(s: Solution, og: string): PageMeta {
   const path = `/${s.slug}/`;
   return {
     path,
-    title: `${s.seoTitle} | ABX Telecom`,
+    title: `${s.seoTitle} | ${site.name}`,
     description: s.description,
     h1: s.h1,
     image: og,
@@ -209,7 +209,7 @@ export async function postPage(p: Post, ctx: Ctx): Promise<string> {
       <x-breadcrumbs dark></x-breadcrumbs>
       <a class="article-hero__cat" href="${categoryUrl(p.categorySlug)}">${esc(cat?.name ?? p.category)}</a>
       <h1 class="article-hero__title">${esc(p.title)}</h1>
-      <p class="article-hero__meta"><span>${icon('calendar')}<time datetime="${p.date}">${formatDate(p.date)}</time></span><span>${icon('clock')}${mins} min de leitura</span><span>${icon('pen-line')}Equipe ABX Telecom</span></p>
+      <p class="article-hero__meta"><span>${icon('calendar')}<time datetime="${p.date}">${formatDate(p.date)}</time></span><span>${icon('clock')}${mins} min de leitura</span><span>${icon('pen-line')}Equipe ${site.name}</span></p>
     </div>
   </header>
   <div class="wrap wrap--article article__body">
@@ -219,7 +219,7 @@ export async function postPage(p: Post, ctx: Ctx): Promise<string> {
     <aside class="article__cta" aria-label="Solução relacionada">
       <span class="article__cta-icon">${icon(sol.icon)}</span>
       <div>
-        <p class="article__cta-title">${sol.name} com a ABX Telecom</p>
+        <p class="article__cta-title">${sol.name} com a ${site.name}</p>
         <p>${sol.short}. Projeto, implantação e suporte 24/7 em todo o Brasil.</p>
       </div>
       <a class="btn btn--primary" href="/${sol.slug}/">Conhecer a solução ${icon('arrow-right')}</a>
@@ -237,7 +237,7 @@ export async function postPage(p: Post, ctx: Ctx): Promise<string> {
 export function postMeta(p: Post, og: string): PageMeta {
   const path = postUrl(p);
   const cat = categoryInfo[p.categorySlug];
-  const title = (p.seoTitle || p.title).length > 58 ? p.seoTitle || p.title : `${p.seoTitle || p.title} | ABX Telecom`;
+  const title = (p.seoTitle || p.title).length > 58 ? p.seoTitle || p.title : `${p.seoTitle || p.title} | ${site.name}`;
   return {
     path,
     title,

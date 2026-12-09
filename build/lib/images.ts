@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { readFile, mkdir, copyFile, access, writeFile } from 'node:fs/promises';
 import { join, parse } from 'node:path';
 import { paths } from './paths.ts';
+import { logos } from './logo.ts';
 
 sharp.concurrency(0);
 
@@ -88,23 +89,13 @@ async function processImage(src: string, widths = DEFAULT_WIDTHS): Promise<Image
   };
 }
 
-/** Logo em branco (para fundos escuros), gerado a partir do canal alfa do logo colorido. */
-export async function makeWhiteLogo(src: string, out: string) {
-  const file = join(paths.img, out);
-  if (await exists(file)) return;
-  const { data, info } = await sharp(join(paths.img, src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (let i = 0; i < data.length; i += 4) {
-    data[i] = data[i + 1] = data[i + 2] = 255;
-  }
-  await sharp(data, { raw: info }).png({ compressionLevel: 9 }).toFile(file);
-}
-
 /** Imagem Open Graph 1200×630 (JPEG) composta com a marca. */
 export async function makeOgImage(src: string, slug: string): Promise<string> {
   const file = `og-${slug}.jpg`;
   const out = join(paths.dist, 'og', file);
   const source = await readFile(join(paths.img, src));
-  const cached = join(paths.imgCache, `og-${slug}-${hashOf(source)}-v3.jpg`);
+  const { negativeSvg } = await logos();
+  const cached = join(paths.imgCache, `og-${slug}-${hashOf(source)}-${hashOf(negativeSvg)}.jpg`);
   await mkdir(join(paths.dist, 'og'), { recursive: true });
   await mkdir(paths.imgCache, { recursive: true });
   if (!(await exists(cached))) {
@@ -122,11 +113,11 @@ export async function makeOgImage(src: string, slug: string): Promise<string> {
     );
     const mask = Buffer.from('<svg width="560" height="550" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="550" rx="28"/></svg>');
     const photo = await sharp(source).resize({ width: 560, height: 550, fit: 'cover' }).ensureAlpha().composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
-    await makeWhiteLogo('logos/abx-telecom.png', 'logos/abx-telecom-branco.png');
-    const logo = await sharp(join(paths.img, 'logos/abx-telecom-branco.png')).resize({ width: 420 }).png().toBuffer();
+    // logo oficial em negativo (vetor), ciano mantido
+    const logo = await sharp(Buffer.from(negativeSvg)).resize({ width: 400 }).png().toBuffer();
     await sharp(bg)
       .composite([
-        { input: logo, left: 60, top: 150 },
+        { input: logo, left: 60, top: 140 },
         { input: photo, left: 600, top: 40 },
       ])
       .jpeg({ quality: 82, mozjpeg: true })
@@ -136,7 +127,7 @@ export async function makeOgImage(src: string, slug: string): Promise<string> {
   return `/og/${file}`;
 }
 
-/** Ícones do app (favicon PNG, apple-touch, PWA) gerados do SVG da marca. */
+/** Ícones do app (favicon PNG, apple-touch, PWA) gerados do favicon SVG da marca, sobre fundo branco. */
 export async function makeAppIcons(svg: string) {
   const sizes: [string, number, boolean][] = [
     ['favicon-32.png', 32, false],
@@ -149,7 +140,7 @@ export async function makeAppIcons(svg: string) {
     const maskable = name.includes('maskable');
     const inner = Math.round(size * (maskable ? 0.62 : bg ? 0.78 : 1));
     const icon = await sharp(Buffer.from(svg)).resize(inner, inner).png().toBuffer();
-    await sharp({ create: { width: size, height: size, channels: 4, background: bg ? '#0B1430' : { r: 0, g: 0, b: 0, alpha: 0 } } })
+    await sharp({ create: { width: size, height: size, channels: 4, background: bg ? '#ffffff' : { r: 0, g: 0, b: 0, alpha: 0 } } })
       .composite([{ input: icon, gravity: 'center' }])
       .png({ compressionLevel: 9 })
       .toFile(join(paths.dist, name));

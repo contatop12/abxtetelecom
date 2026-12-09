@@ -3,7 +3,8 @@
  * Também exporta os pedaços usados pelos templates em TypeScript (cartão de post, FAQ, trilha).
  */
 import type { CheerioAPI, Cheerio } from 'cheerio';
-import { getImage, makeWhiteLogo } from './images.ts';
+import { getImage } from './images.ts';
+import { logos } from './logo.ts';
 import { icon } from './icons.ts';
 import { esc, type PageMeta } from './seo.ts';
 import { brazilMap } from './brazil.ts';
@@ -32,14 +33,11 @@ export async function picture(
   return `<picture${opts.pictureCls ? ` class="${opts.pictureCls}"` : ''}><source type="image/avif" srcset="${info.avif}" sizes="${sizes}"><source type="image/webp" srcset="${info.webp}" sizes="${sizes}"><img src="${info.fallback}" width="${info.width}" height="${info.height}" alt="${esc(alt)}" loading="${loading}" decoding="async"${opts.cls ? ` class="${opts.cls}"` : ''}></picture>`;
 }
 
-async function logo(variant: string, ctx: Ctx, cls: string, priority: boolean) {
-  const src = 'logos/abx-telecom-horizontal.png';
-  let file = src;
-  if (variant === 'white') {
-    await makeWhiteLogo(src, 'logos/abx-telecom-horizontal-branco.png');
-    file = 'logos/abx-telecom-horizontal-branco.png';
-  }
-  return picture(file, site.name, ctx, { sizes: '150px', widths: [150, 300, 450], cls, priority: false && priority });
+/** Logo oficial em SVG: colorida no cabeçalho (fundo branco), negativa no rodapé (fundo escuro). */
+async function logo(variant: string, cls: string, priority: boolean) {
+  const l = (await logos())[variant === 'white' ? 'negative' : 'color'];
+  const load = priority ? 'fetchpriority="high"' : 'loading="lazy"';
+  return `<img src="${l.url}" width="${l.width}" height="${l.height}" alt="${esc(site.name)}" ${load} decoding="async"${cls ? ` class="${cls}"` : ''}>`;
 }
 
 /* ---------------------------------------------------------------- pedaços compartilhados */
@@ -98,7 +96,7 @@ const components: Record<string, Component> = {
       widths: a.widths ? a.widths.split(',').map(Number) : undefined,
     }),
 
-  'x-logo': (a, ctx) => logo(a.variant ?? 'color', ctx, a.class ?? '', 'priority' in a),
+  'x-logo': (a) => logo(a.variant ?? 'color', a.class ?? '', 'priority' in a),
 
   'x-icon': (a) => icon(a.name, a.class ?? ''),
 
@@ -121,7 +119,7 @@ const components: Record<string, Component> = {
     return `<figure class="netmap" data-map>
   <div class="netmap__stage" data-map-stage>
     <svg class="netmap__svg" viewBox="${m.viewBox}" role="img" aria-labelledby="netmap-t netmap-d">
-      <title id="netmap-t">Rede de atendimento da ABX Telecom no Brasil</title>
+      <title id="netmap-t">Rede de atendimento da ${site.name} no Brasil</title>
       <desc id="netmap-d">Mapa do Brasil em pontos com rotas que partem da matriz em São Paulo e do escritório de Curitiba para capitais de todas as regiões.</desc>
       <path class="netmap__dots" d="${m.dots}"/>
       <g class="netmap__arcs">${arcs}</g>
@@ -281,7 +279,7 @@ const components: Record<string, Component> = {
         (o) => `<article class="office" data-reveal>
   <h3 class="office__name">${o.name}</h3>
   <p class="office__addr">${icon('map-pin')}<span>${o.street}<br>${o.district}, ${o.city} – ${o.region}</span></p>
-  <div class="office__map" data-map-facade data-src="${o.embed}" data-title="Mapa: ${o.name} da ABX Telecom">
+  <div class="office__map" data-map-facade data-src="${o.embed}" data-title="Mapa: ${o.name} da ${site.name}">
     <button type="button" class="office__map-btn">${icon('map')}<span>Carregar mapa</span></button>
   </div>
   <a class="link-arrow" href="${o.maps}" target="_blank" rel="noopener">Como chegar ${icon('arrow-up-right')}</a>
@@ -300,7 +298,7 @@ const components: Record<string, Component> = {
     <div class="field field--full"><label for="f-sol">Solução de interesse</label><select id="f-sol" name="solucao"><option value="">Ainda não sei / quero orientação</option>${opts}</select></div>
     <div class="field field--full"><label for="f-msg">Conte um pouco sobre a sua necessidade</label><textarea id="f-msg" name="mensagem" rows="4" maxlength="2000" placeholder="Ex.: 3 filiais, 120 ramais, queremos migrar o PABX para a nuvem."></textarea></div>
     <div class="field field--hp" aria-hidden="true"><label for="f-site">Não preencha</label><input id="f-site" name="website" tabindex="-1" autocomplete="off"></div>
-    <div class="field field--full field--check"><input id="f-lgpd" name="consentimento" type="checkbox" value="sim" required><label for="f-lgpd">Autorizo a ABX Telecom a usar estes dados para responder ao meu contato, conforme a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</label></div>
+    <div class="field field--full field--check"><input id="f-lgpd" name="consentimento" type="checkbox" value="sim" required><label for="f-lgpd">Autorizo a ${site.name} a usar estes dados para responder ao meu contato, conforme a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</label></div>
   </div>
   <input type="hidden" name="origem" value="">
   <div class="form__foot">

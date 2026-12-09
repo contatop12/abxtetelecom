@@ -34,7 +34,7 @@
   // Webhook: `npx wrangler secret put LEAD_WEBHOOK_URL`
   "vars": {
     "LEAD_TO": "vendas@abxtelecom.com.br",
-    "LEAD_FROM": "Site ABX Telecom <site@abxtelecom.com.br>"
+    "LEAD_FROM": "Site ABX Soluções <site@abxtelecom.com.br>"
   },
 
   "observability": {

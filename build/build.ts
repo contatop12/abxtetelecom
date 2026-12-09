@@ -16,7 +16,8 @@ import { solutions } from '../content/solucoes.ts';
 import { loadPosts, categoryInfo, postUrl, categoryUrl, type Post } from './lib/posts.ts';
 import { renderPage, parsePage, type Assets } from './lib/render.ts';
 import { solutionPage, solutionMeta, postPage, postMeta, archivePage, archiveSchema, PER_PAGE } from './lib/templates.ts';
-import { makeOgImage, makeAppIcons, getImage, makeWhiteLogo } from './lib/images.ts';
+import { makeOgImage, makeAppIcons, getImage } from './lib/images.ts';
+import { logos } from './lib/logo.ts';
 import { abs, esc, type PageMeta } from './lib/seo.ts';
 import type { Ctx } from './lib/components.ts';
 
@@ -113,9 +114,8 @@ async function main() {
 
   const [fonts, js] = await Promise.all([buildFonts(), buildJs()]);
   const css = await buildCss(fonts.css);
-  await makeWhiteLogo('logos/abx-telecom-horizontal.png', 'logos/abx-telecom-horizontal-branco.png');
-  const logoInfo = await getImage('logos/abx-telecom.png', [600]);
-  const assets: Assets = { ...css, mainJs: js, fonts: fonts.urls, logoUrl: logoInfo.largest };
+  const brand = await logos();
+  const assets: Assets = { ...css, mainJs: js, fonts: fonts.urls, logoUrl: brand.schemaPng };
 
   const entries: Entry[] = [];
   const posts = loadPosts();
@@ -180,8 +180,8 @@ async function main() {
   const lists: { base: string; title: string; seoTitle: string; intro: string; posts: Post[]; cat?: string; crumbs: { name: string; path: string }[] }[] = [
     {
       base: '/blog/',
-      title: 'Blog ABX Telecom',
-      seoTitle: 'Blog ABX Telecom: Telecom, Redes, Segurança e TI para Empresas',
+      title: `Blog ${site.name}`,
+      seoTitle: `Blog ${site.name}: Telecom, Redes, Segurança e TI para Empresas`,
       intro: 'Artigos sobre comunicação unificada, segurança da informação, redes, videomonitoramento e gestão de TI, escritos por quem projeta e opera essas soluções.',
       posts,
       crumbs: [{ name: 'Blog', path: '/blog/' }],
@@ -189,7 +189,7 @@ async function main() {
     ...Object.entries(categoryInfo).map(([slug, c]) => ({
       base: categoryUrl(slug),
       title: c.name,
-      seoTitle: `${c.name}: artigos e guias | Blog ABX Telecom`.length > 65 ? `${c.name} | Blog ABX Telecom` : `${c.name}: artigos e guias | Blog ABX Telecom`,
+      seoTitle: `${c.name}: artigos e guias | Blog ${site.name}`.length > 65 ? `${c.name} | Blog ${site.name}` : `${c.name}: artigos e guias | Blog ${site.name}`,
       intro: c.intro,
       posts: posts.filter((p) => p.categorySlug === slug),
       cat: slug,
@@ -203,7 +203,7 @@ async function main() {
       const slice = l.posts.slice((n - 1) * PER_PAGE, n * PER_PAGE);
       const meta: PageMeta = {
         path,
-        title: n === 1 ? l.seoTitle : `${l.title} – página ${n} | ABX Telecom`,
+        title: n === 1 ? l.seoTitle : `${l.title} – página ${n} | ${site.name}`,
         description: clip(n === 1 ? l.intro : `${l.title}, página ${n} de ${pages}. ${l.intro}`, 158),
         image: '/og/og-blog.jpg',
         pageType: 'CollectionPage',
@@ -288,7 +288,7 @@ Sitemap: ${site.url}/sitemap.xml
 
 > ${site.description}
 
-A ${site.name} (${site.legalName}) é uma integradora brasileira de telecomunicações e TI fundada em ${site.foundingYear} (${yrs} anos). Faz projetos, implantação, suporte técnico 24 horas, consultoria, venda e outsourcing. Atende empresas e órgãos públicos em todo o Brasil: mais de 700 cidades atendidas, mais de 3.000 localidades suportadas e mais de 70.000 usuários.
+A ${site.name} (também conhecida como ${site.alternateName}; razão social ${site.legalName}) é uma integradora brasileira de telecomunicações e TI fundada em ${site.foundingYear} (${yrs} anos). Faz projetos, implantação, suporte técnico 24 horas, consultoria, venda e outsourcing. Atende empresas e órgãos públicos em todo o Brasil: mais de 700 cidades atendidas, mais de 3.000 localidades suportadas e mais de 70.000 usuários.
 
 - Matriz: ${site.offices[0].street}, ${site.offices[0].district}, ${site.offices[0].city} – ${site.offices[0].region}
 - Escritório Regional Sul: ${site.offices[1].street}, ${site.offices[1].district}, ${site.offices[1].city} – ${site.offices[1].region}
@@ -356,8 +356,8 @@ ${posts
         lang: site.lang,
         start_url: '/',
         display: 'standalone',
-        background_color: '#0B1430',
-        theme_color: '#0B1430',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -373,8 +373,7 @@ ${posts
   await write('.well-known/security.txt', `Contact: mailto:${site.email}\nExpires: ${expires}\nPreferred-Languages: pt, en\nCanonical: ${site.url}/.well-known/security.txt\n`);
 
   // Ícones do app
-  const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B1430"/><path d="M13 44 L27 18 L33 30" fill="none" stroke="#4CC9F0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C 37 34, 44 28, 53 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="53" cy="22" r="4.5" fill="#4CC9F0"/></svg>`;
-  await makeAppIcons(favicon);
+  await makeAppIcons(brand.favicon);
 
   // Arquivos estáticos (_headers, _redirects, …)
   if (existsSync(paths.static)) await cp(paths.static, paths.dist, { recursive: true });
