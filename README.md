@@ -30,7 +30,7 @@ src/
   css/main.css         restante do CSS (carregado sem bloquear)
   ts/                  scripts do navegador (menu, animações, formulário, cookies/GTM)
   assets/img/          imagens originais (o build gera AVIF e WebP em várias larguras)
-  assets/img/logos/abx-solucoes.svg, abx-marca.svg   logo oficial em vetor (ver "Logo" abaixo)
+  assets/img/logos/abx-solucoes.svg, abx-solucoes-branco.svg, abx-marca.svg   logo oficial em vetor (ver "Logo" abaixo)
   static/              _headers, _redirects e arquivos copiados como estão
 build/
   lib/site.ts          dados da empresa: nome da marca, telefone, endereços, números, clientes, cases, FAQ
@@ -53,18 +53,29 @@ ogSrc: site/imagem-de-compartilhamento.jpg
 
 ## Logo
 
-A logo é a oficial do site atual (abxtelecom.com.br), vetorizada sem redesenho a partir do PNG em
-`tools/logo/Logotipo-ABX-Novo.png` (2 cores: azul-marinho `#2b296e` e ciano `#00aeef`). O SVG renderizado
-difere do PNG em ~0,003% dos pixels. Para refazer:
+A logo sai dos arquivos vetoriais que o cliente enviou (Illustrator, em `tools/logo/`):
+`Logotipo-ABX-Novo.pdf` (colorida) e `Logotipo-ABX-Novo-Branco.pdf` (negativa). O script converte as
+curvas do PDF em SVG sem redesenhar nada; o "SOLUÇÕES" (Montserrat no PDF) vira contorno. Para refazer:
 
 ```bash
-pip install potracer numpy pillow
-python -P tools/logo/trace-logo.py tools/logo/Logotipo-ABX-Novo.png src/assets/img/logos
+pip install pymupdf
+python -P tools/logo/pdf-to-svg.py tools/logo src/assets/img/logos
 ```
 
-O build gera, sempre a partir desses SVGs: a versão colorida (cabeçalho branco), a negativa com "abx" e
-"SOLUÇÕES" em branco e o ciano mantido (rodapé e imagens de compartilhamento), o favicon com a marca "abx"
-e os ícones do app sobre fundo branco.
+Gera `abx-solucoes.svg` (colorida, cabeçalho branco), `abx-solucoes-branco.svg` (negativa oficial: rodapé e
+imagens de compartilhamento) e `abx-marca.svg` (só o "abx": favicon e ícones do app sobre fundo branco).
+
+## Identidade
+
+As cores do site saem das duas cores da logo: azul-marinho `#2B296E` e ciano `#00AEEF`. Os tokens ficam no
+topo de `src/css/critical.css`:
+
+- `--navy-950` a `--navy-600`: fundos escuros, no matiz do azul-marinho da logo (`--navy-600` é a própria cor);
+- `--signal`: o ciano da logo, acento em fundo escuro (botão "Solicitar cotação", destaques);
+- `--accent`: o ciano escurecido para texto, ícones e links em fundo claro (contraste AA);
+- botão primário em fundo claro: azul-marinho da logo.
+
+Tipografia: Big Shoulders nos títulos (a mesma do site oficial) e IBM Plex Sans no texto.
 
 ## O que o build gera
 

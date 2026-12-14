@@ -1,9 +1,9 @@
 /**
- * Logo oficial da ABX Soluções em vetor (traçada do PNG do site oficial: ver tools/logo/trace-logo.py).
- * Todas as variações saem do mesmo SVG, sem redesenho:
+ * Logo oficial da ABX Soluções em vetor, convertida dos PDFs do Illustrator enviados pelo cliente
+ * (tools/logo/pdf-to-svg.py). Nada é redesenhado:
  * - colorida (fundos claros: cabeçalho);
- * - negativa, com "abx" e "SOLUÇÕES" em branco e o detalhe ciano mantido (fundos escuros: rodapé, imagem OG);
- * - favicon com a marca "abx" (igual ao favicon do site oficial);
+ * - negativa oficial, com "abx" e "SOLUÇÕES" em branco e o detalhe ciano (fundos escuros: rodapé, imagem OG);
+ * - favicon com a marca "abx" (a mesma do PDF, sem SOLUÇÕES);
  * - PNG para o schema Organization.logo.
  */
 import sharp from 'sharp';
@@ -24,9 +24,6 @@ const viewBox = (svg: string) => {
   if (!m) throw new Error('SVG da logo sem viewBox "0 0 w h"');
   return { width: Math.round(+m[1]), height: Math.round(+m[2]) };
 };
-
-/** Troca a cor do "abx"/"SOLUÇÕES" e mantém o ciano. */
-const recolor = (svg: string, ink: string) => svg.replaceAll(`fill="${BRAND.navy}"`, `fill="${ink}"`);
 
 async function emit(name: string, svg: string): Promise<LogoFile> {
   const file = `${name}.${hashOf(svg)}.svg`;
@@ -50,8 +47,8 @@ let built: Promise<Logos> | undefined;
 export function logos(): Promise<Logos> {
   return (built ??= (async () => {
     const full = await readFile(join(paths.img, 'logos/abx-solucoes.svg'), 'utf8');
+    const negativeSvg = await readFile(join(paths.img, 'logos/abx-solucoes-branco.svg'), 'utf8');
     const mark = await readFile(join(paths.img, 'logos/abx-marca.svg'), 'utf8');
-    const negativeSvg = recolor(full, '#fff');
     const [color, negative] = await Promise.all([emit('abx-solucoes', full), emit('abx-solucoes-negativo', negativeSvg)]);
     const png = await sharp(Buffer.from(full)).resize({ width: 600 }).png({ compressionLevel: 9 }).toBuffer();
     const pngFile = `abx-solucoes.${hashOf(png)}-600.png`;

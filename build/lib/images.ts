@@ -95,22 +95,23 @@ export async function makeOgImage(src: string, slug: string): Promise<string> {
   const out = join(paths.dist, 'og', file);
   const source = await readFile(join(paths.img, src));
   const { negativeSvg } = await logos();
-  const cached = join(paths.imgCache, `og-${slug}-${hashOf(source)}-${hashOf(negativeSvg)}.jpg`);
+  const W = 1200, H = 630;
+  let dots = '';
+  for (let y = 30; y < H; y += 26) for (let x = 30; x < 560; x += 26) dots += `<circle cx="${x}" cy="${y}" r="1.6"/>`;
+  // fundo nas cores da logo: azul-marinho #2B296E e ciano #00AEEF
+  const bgSvg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141339"/><stop offset="1" stop-color="#2B296E"/></linearGradient></defs>
+        <rect width="${W}" height="${H}" fill="url(#g)"/>
+        <g fill="#00AEEF" fill-opacity=".18">${dots}</g>
+        <path d="M60 470 C 260 420, 380 520, 560 440" fill="none" stroke="#00AEEF" stroke-width="3" stroke-linecap="round" stroke-opacity=".8"/>
+        <rect x="60" y="560" width="120" height="6" rx="3" fill="#00AEEF"/>
+      </svg>`;
+  // a chave do cache cobre foto, logo e fundo: mudar qualquer um refaz a imagem
+  const cached = join(paths.imgCache, `og-${slug}-${hashOf(source)}-${hashOf(negativeSvg + bgSvg)}.jpg`);
   await mkdir(join(paths.dist, 'og'), { recursive: true });
   await mkdir(paths.imgCache, { recursive: true });
   if (!(await exists(cached))) {
-    const W = 1200, H = 630;
-    let dots = '';
-    for (let y = 30; y < H; y += 26) for (let x = 30; x < 560; x += 26) dots += `<circle cx="${x}" cy="${y}" r="1.6"/>`;
-    const bg = Buffer.from(
-      `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1430"/><stop offset="1" stop-color="#17244E"/></linearGradient></defs>
-        <rect width="${W}" height="${H}" fill="url(#g)"/>
-        <g fill="#4CC9F0" fill-opacity=".18">${dots}</g>
-        <path d="M60 470 C 260 420, 380 520, 560 440" fill="none" stroke="#4CC9F0" stroke-width="3" stroke-linecap="round" stroke-opacity=".8"/>
-        <rect x="60" y="560" width="120" height="6" rx="3" fill="#0171B9"/>
-      </svg>`,
-    );
+    const bg = Buffer.from(bgSvg);
     const mask = Buffer.from('<svg width="560" height="550" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="550" rx="28"/></svg>');
     const photo = await sharp(source).resize({ width: 560, height: 550, fit: 'cover' }).ensureAlpha().composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
     // logo oficial em negativo (vetor), ciano mantido
