@@ -19,8 +19,7 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "@fontsource-variable/big-shoulders": "^5.3.1",
-    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
     "@types/html-minifier-terser": "^7.0.2",
     "@types/node": "^26.6.11",
     "cheerio": "^1.2.0",

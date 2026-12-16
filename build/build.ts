@@ -49,16 +49,19 @@ async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>) {
 /* ------------------------------------------------------------ assets */
 
 async function buildFonts() {
+  // Montserrat (identidade visual): Light 300, Regular 400 e Bold 700, + itálico 400 para ênfases no texto
+  const dir = 'node_modules/@fontsource/montserrat/files';
   const fonts = [
-    { family: 'Big Shoulders', file: 'node_modules/@fontsource-variable/big-shoulders/files/big-shoulders-latin-standard-normal.woff2', weight: '100 900', preload: true, extra: '' },
-    { family: 'IBM Plex Sans', file: 'node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2', weight: '100 700', preload: true, extra: '' },
-    { family: 'IBM Plex Sans', file: 'node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-italic.woff2', weight: '100 700', preload: false, extra: 'font-style:italic;' },
+    { family: 'Montserrat', file: `${dir}/montserrat-latin-400-normal.woff2`, weight: '400', preload: true, extra: '' },
+    { family: 'Montserrat', file: `${dir}/montserrat-latin-700-normal.woff2`, weight: '700', preload: true, extra: '' },
+    { family: 'Montserrat', file: `${dir}/montserrat-latin-300-normal.woff2`, weight: '300', preload: false, extra: '' },
+    { family: 'Montserrat', file: `${dir}/montserrat-latin-400-italic.woff2`, weight: '400', preload: false, extra: 'font-style:italic;' },
   ];
   const urls: string[] = [];
   let css = '';
   for (const f of fonts) {
     const buf = await readFile(join(paths.root, f.file));
-    const name = `${f.family.toLowerCase().replace(/\s+/g, '-')}${f.extra ? '-italic' : ''}.${hash(buf)}.woff2`;
+    const name = `${f.family.toLowerCase().replace(/\s+/g, '-')}-${f.weight}${f.extra ? '-italic' : ''}.${hash(buf)}.woff2`;
     await write(`fonts/${name}`, buf);
     css += `@font-face{font-family:"${f.family}";src:url(/fonts/${name}) format("woff2");font-weight:${f.weight};font-display:swap;${f.extra}unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
     if (f.preload) urls.push(`/fonts/${name}`);

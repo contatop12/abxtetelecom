@@ -75,12 +75,12 @@ topo de `src/css/critical.css`:
 - `--accent`: o ciano escurecido para texto, ícones e links em fundo claro (contraste AA);
 - botão primário em fundo claro: azul-marinho da logo.
 
-Tipografia: Big Shoulders nos títulos (a mesma do site oficial) e IBM Plex Sans no texto.
+Tipografia: Montserrat em todo o site (Bold 700, Regular 400 e Light 300), a família da identidade visual.
 
 ## O que o build gera
 
 - Imagens AVIF + WebP responsivas, com cache imutável e pré-carregamento da imagem principal de cada página
-- Fontes próprias em WOFF2 (Big Shoulders e IBM Plex Sans), com pré-carregamento
+- Fontes próprias em WOFF2 (Montserrat 300, 400 e 700), com pré-carregamento
 - CSS crítico inline, JS em módulo com `defer`, HTML minificado
 - Pré-renderização das próximas páginas (Speculation Rules) e transições entre páginas
 - `sitemap.xml` (com imagens), `robots.txt`, `llms.txt`, `llms-full.txt`, `feed.xml`, `manifest.webmanifest`, `humans.txt`, `.well-known/security.txt`
