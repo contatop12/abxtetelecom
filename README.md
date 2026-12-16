@@ -13,7 +13,7 @@ HTML, CSS e TypeScript gerados por um build próprio em Node, publicado no **Clo
 | `npm run check` | Verifica o `dist/`: links e imagens quebrados, h1, title, description, canonical, JSON-LD, sitemap e crédito no rodapé |
 | `npm run typecheck` | Checagem de tipos do projeto inteiro |
 | `npm run cf:dev` | Roda o site com o Worker real (`wrangler dev`), inclusive `/api/contato` |
-| `npm run deploy` | Build + publicação no Cloudflare Workers |
+| `npm run deploy` | Build + publicação manual no Cloudflare Workers (normalmente não é preciso: veja Deploy) |
 | `npm run import:wp` | Reimporta os posts do WordPress de homologação e corrige os links antigos |
 
 Use `PORT=5000 npm run dev` se a porta 4321 estiver ocupada.
@@ -107,6 +107,12 @@ Há honeypot contra robôs e limite de 5 envios por minuto por IP.
 
 O GTM (`GTM-MCP2ZG6M`, em `build/lib/site.ts`) só carrega no domínio de produção e depois que a pessoa aceita os cookies (LGPD), com Consent Mode v2.
 Eventos enviados ao `dataLayer`: `abx_click` (WhatsApp, telefone, e-mail, CTAs), `abx_form_start`, `abx_lead`, `abx_form_error`.
+
+## Deploy
+
+O Worker `abxtelecom-site` está ligado a este repositório pelo Workers Builds do Cloudflare:
+cada push na `main` roda `npm run build` e `npx wrangler deploy` automaticamente.
+Acompanhe os builds em **Workers & Pages → abxtelecom-site → Deployments**.
 
 ## Domínio
 
